@@ -1,6 +1,6 @@
 # ABCGS Public Release Checklist
 
-This checklist separates private AAAI submission preparation from the future public code release.
+This checklist separates private conference submission preparation from the future public code release.
 
 ## Before Making The Repository Public
 
@@ -11,7 +11,7 @@ This checklist separates private AAAI submission preparation from the future pub
 - Add an `environment.yml` or pinned installation script.
 - Add one-command smoke tests on a small public scene.
 - Add final quantitative tables, evaluation commands, and expected metrics.
-- Add the accepted paper link, project page link, and final BibTeX.
+- Add the accepted paper link, project page link, and final citation metadata.
 - Finalize the license after checking third-party code provenance.
 
 ## Current Private Snapshot

@@ -7,7 +7,6 @@
 !.gitattributes
 !README.md
 !LICENSE
-!CITATION.cff
 !requirements.txt
 !RELEASE_CHECKLIST.md
 
@@ -30,14 +29,6 @@ scripts/*
 !scripts/create_method_radar_chart.py
 !scripts/generate_y_block_dct_images.py
 
-# Selected mechanism figures for README / paper discussions
-!figures/
-figures/*
-!figures/*.svg
-!figures/ABCGS_total_loss_formula_page1.png
-!figures/ABCGS_total_loss_formula_page2.png
-!figures/ABCGS_total_loss_formula_visio.vsdx
-
 # Never track local data, outputs, manuscripts, downloaded papers, caches, or locks.
 *.docx
 *.xlsx
@@ -54,6 +45,7 @@ figures/*
 *.7z
 __pycache__/
 .ipynb_checkpoints/
+figures/
 outputs/
 output/
 dct_outputs/
