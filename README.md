@@ -1,49 +1,74 @@
+<div align="center">
+
 # ABCGS
 
-Official repository placeholder for **ABCGS: Artifact-Bounded Codec-aware Gaussian Splatting**.
+### Artifact-Bounded Codec-aware Gaussian Splatting
 
-> Status: this repository is currently kept **private** for AAAI submission preparation. It is structured as the future public code release, but the final paper link, BibTeX, license details, and cleaned training package will be updated before public release.
+[![Status](https://img.shields.io/badge/status-private%20AAAI%20submission-lightgrey)](#)
+[![Code](https://img.shields.io/badge/code-release%20preparation-blue)](#release-plan)
+[![License](https://img.shields.io/badge/license-pending-orange)](LICENSE)
 
-## Overview
+**Training 3D Gaussian Splatting from JPEG-compressed observations with codec-domain supervision and reliable DCT constraints.**
 
-ABCGS studies robust 3D Gaussian Splatting from JPEG-compressed observations. Instead of treating compressed images as clean supervision, the method aligns rendered views with the JPEG observation process and adds codec-aware frequency constraints.
+[Paper](#citation) | [Method](#method-overview) | [Installation](#installation) | [Training](#training) | [Release Plan](#release-plan)
 
-The current training path contains four main components:
+</div>
 
-- **Codec-domain observation consistency**: render a clean 3DGS view, simulate JPEG degradation with differentiable JPEG, and compare the simulated compressed render with the input compressed image.
-- **Low-Band Structural Anchor**: use the stable low-frequency DCT coefficients to preserve global luminance, layout, and structural geometry.
-- **Quantization-Reliable DCT Reference**: use quantization-table-aware reliability weights to supervise frequency bands that remain trustworthy after JPEG compression.
-- **FR-GEC**: map local frequency risk back to Gaussian primitives and regularize risky high-opacity / small-scale primitives.
+> **Private repository notice.** This repository is currently private for AAAI submission preparation. The public release will be cleaned, documented, and license-audited before opening.
 
-## Method Figures
+## News
 
-### DCT-domain constraint
+- **2026-06-23**: Private GitHub repository initialized to reserve the project page and prepare the official code release.
+- Public code, final paper link, BibTeX, and reproducibility scripts will be added after the submission/review timing is confirmed.
 
-![DCT-domain constraint](figures/ABCGS_DCT_constraint_mechanism_en.svg)
+## Method Overview
 
-### FR-GEC path
+ABCGS addresses a practical failure mode in 3D Gaussian Splatting: training images are often JPEG-compressed, but standard reconstruction losses treat them as clean ground truth. This mismatch can push Gaussian primitives to fit compression artifacts instead of stable scene structure.
 
-![FR-GEC mechanism](figures/ABCGS_FR_GEC_mechanism_en.svg)
+ABCGS builds a codec-aware training loop:
 
-## Repository Contents
+1. **Codec-domain observation consistency** aligns the rendered view with the observed JPEG image after differentiable JPEG simulation.
+2. **Low-Band Structural Anchor** uses stable low-frequency DCT coefficients to preserve layout, luminance, and geometry.
+3. **Quantization-Reliable DCT Reference** weights trustworthy frequency bands according to JPEG quantization reliability.
+4. **FR-GEC** maps frequency-domain risk back to Gaussian primitives and regularizes risky high-opacity / tiny-scale Gaussians.
+
+<p align="center">
+  <img src="figures/ABCGS_DCT_constraint_mechanism_en.svg" width="92%" alt="ABCGS DCT-domain constraint">
+</p>
+
+<p align="center">
+  <b>DCT-domain constraint.</b> Rendered images are first mapped into the JPEG observation domain, then compared with compressed inputs in reliable DCT bands.
+</p>
+
+<p align="center">
+  <img src="figures/ABCGS_FR_GEC_mechanism_en.svg" width="92%" alt="ABCGS FR-GEC mechanism">
+</p>
+
+<p align="center">
+  <b>FR-GEC.</b> Local codec-frequency risk is projected back to visible Gaussian primitives for representation-level capacity calibration.
+</p>
+
+## Repository Layout
 
 ```text
-ABCGS_current_validated.py        # current validated training script snapshot
-abcgs.sh                          # example training script
+ABCGS_current_validated.py        # current validated ABCGS training snapshot
+abcgs.sh                          # example training command
 abcgs_mix_ckpt.sh                 # mixed-compression training script
 baseline_mix_gt_eval.sh           # baseline evaluation script
 compress_mixed_distributions.py   # JPEG compression data utility
-scripts/                          # paper figure and diagnostic scripts
-figures/                          # selected mechanism figures
+simple_trainer_3dgs.py            # baseline 3DGS trainer snapshot
+colmap_mip360.py                  # Mip-NeRF 360 / COLMAP dataset helper
+scripts/                          # figure and diagnostic scripts
+figures/                          # method diagrams for README and paper
 ```
 
-Large training outputs, downloaded papers, manuscript drafts, local temporary files, and datasets are intentionally excluded from Git.
+Large datasets, checkpoints, experiment outputs, manuscript drafts, downloaded papers, and temporary files are intentionally excluded.
 
-## Environment
+## Installation
 
-The code is based on PyTorch and 3D Gaussian Splatting tooling. The current local script expects external dependencies such as `gsplat` and a differentiable JPEG implementation. A cleaned installation script will be added before public release.
+The current private snapshot follows the local research environment. A clean installation script will be added before public release.
 
-Minimal Python dependencies:
+Minimal Python packages:
 
 ```bash
 pip install -r requirements.txt
@@ -56,9 +81,9 @@ Expected external components:
 - differentiable JPEG module
 - COLMAP / Mip-NeRF 360 style dataset loader
 
-## Example Usage
+## Training
 
-The exact command depends on the local dataset and dependency layout. A typical training command follows this form:
+Example command:
 
 ```bash
 python ABCGS_current_validated.py \
@@ -69,18 +94,42 @@ python ABCGS_current_validated.py \
   --use_dct_ref_loss True
 ```
 
+The exact command depends on the local dataset structure and the installed 3DGS backend. Public release will include one-command scripts for standard scenes.
+
+## Loss Structure
+
+The recommended paper-level objective is:
+
+```text
+L_total =
+  lambda_rec L_rec
+  + lambda_obs L_obs
+  + lambda_low(t) L_low
+  + lambda_ref(t) L_ref
+  + L_FR-GEC
+```
+
+where `L_obs` supervises codec-domain observation consistency, `L_low` anchors stable low-frequency structure, `L_ref` applies quantization-reliable DCT supervision, and `L_FR-GEC` regularizes Gaussian primitive capacity using local frequency risk.
+
 ## Release Plan
 
-Before making the repository public:
-
-- clean the dependency layout so a fresh clone can run;
-- add a reproducible environment file;
-- verify AAAI anonymity and public-release timing requirements;
-- add final paper link and BibTeX;
-- add detailed training and evaluation commands;
-- audit third-party licenses.
+- [ ] Clean dependency layout for fresh clones.
+- [ ] Add pinned environment file.
+- [ ] Add smoke-test scene and expected metrics.
+- [ ] Add training and evaluation scripts for public benchmarks.
+- [ ] Add final paper link and BibTeX.
+- [ ] Audit third-party license compatibility.
+- [ ] Switch repository visibility from private to public after policy/timing confirmation.
 
 ## Citation
 
 The citation entry will be updated after the paper metadata is finalized.
 
+```bibtex
+@misc{abcgs2026,
+  title  = {ABCGS: Artifact-Bounded Codec-aware Gaussian Splatting},
+  author = {ABCGS Authors},
+  year   = {2026},
+  note   = {Code release in preparation}
+}
+```
