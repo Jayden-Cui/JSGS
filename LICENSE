@@ -1,0 +1,11 @@
+ABCGS Release-Preparation License Notice
+
+This private repository is a release-preparation snapshot for the ABCGS paper.
+
+ABCGS-specific additions are intended for academic code release after paper-review
+timing and third-party license checks are finalized. Third-party components,
+dependencies, and code adapted from external projects remain governed by their
+original licenses.
+
+Do not redistribute this private snapshot before the repository is explicitly
+made public by the project maintainers.

@@ -1,0 +1,66 @@
+# Default-deny this research workspace. Only explicitly allowed source,
+# documentation, and release assets are tracked.
+*
+
+# GitHub release metadata
+!.gitignore
+!.gitattributes
+!README.md
+!LICENSE
+!CITATION.cff
+!requirements.txt
+!RELEASE_CHECKLIST.md
+
+# Core ABCGS code snapshot
+!ABCGS_current_validated.py
+!abcgs.sh
+!abcgs_mix_ckpt.sh
+!baseline_mix_gt_eval.sh
+!compress_mixed_distributions.py
+!colmap_mip360.py
+!simple_trainer_3dgs.py
+
+# Figure-generation scripts kept for paper assets
+!scripts/
+scripts/*
+!scripts/draw_dct_constraint_mechanism.py
+!scripts/draw_fr_gec_mechanism.py
+!scripts/draw_lowband_mask_to_loss.py
+!scripts/create_total_loss_visio.ps1
+!scripts/create_method_radar_chart.py
+!scripts/generate_y_block_dct_images.py
+
+# Selected mechanism figures for README / paper discussions
+!figures/
+figures/*
+!figures/*.svg
+!figures/ABCGS_total_loss_formula_page1.png
+!figures/ABCGS_total_loss_formula_page2.png
+!figures/ABCGS_total_loss_formula_visio.vsdx
+
+# Never track local data, outputs, manuscripts, downloaded papers, caches, or locks.
+*.docx
+*.xlsx
+*.pdf
+*.tiff
+*.tif
+*.ckpt
+*.pth
+*.pt
+*.ply
+*.mp4
+*.zip
+*.rar
+*.7z
+__pycache__/
+.ipynb_checkpoints/
+outputs/
+output/
+dct_outputs/
+downloads/
+tmp/
+.tmp_literature/
+_docx_work/
+_tmp_HQGS/
+Luminance-GS-main/
+~$*

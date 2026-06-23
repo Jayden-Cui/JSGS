@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use ABCGS, please cite the paper. The final citation will be updated after publication."
+title: "ABCGS: Artifact-Bounded Codec-aware Gaussian Splatting"
+authors:
+  - family-names: "ABCGS Authors"
+version: 0.1.0
+date-released: 2026-06-23
