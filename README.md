@@ -1,6 +1,6 @@
 <div align="center">
 
-# ABCGS
+# JSGS
 
 ### Artifact-Bounded Codec-aware Gaussian Splatting
 
@@ -19,9 +19,9 @@
 
 ## Method Overview
 
-ABCGS addresses a practical failure mode in 3D Gaussian Splatting: training images are often JPEG-compressed, but standard reconstruction losses treat them as clean ground truth. This mismatch can push Gaussian primitives to fit compression artifacts instead of stable scene structure.
+JSGS addresses a practical failure mode in 3D Gaussian Splatting: training images are often JPEG-compressed, but standard reconstruction losses treat them as clean ground truth. This mismatch can push Gaussian primitives to fit compression artifacts instead of stable scene structure.
 
-ABCGS builds a codec-aware training loop:
+JSGS builds a codec-aware training loop:
 
 1. **Codec-domain observation consistency** aligns the rendered view with the observed JPEG image after differentiable JPEG simulation.
 2. **Low-Band Structural Anchor** uses stable low-frequency DCT coefficients to preserve layout, luminance, and geometry.
